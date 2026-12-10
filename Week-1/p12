@@ -1,0 +1,39 @@
+import java.util.Arrays;
+
+class Solution {
+    public int[] closestPrimes(int left, int right) {
+        if (right < 2) {
+            return new int[]{-1, -1};
+        }
+
+        boolean[] isComposite = new boolean[right + 1];
+        for (int i = 2; (long) i * i <= right; i++) {
+            if (!isComposite[i]) {
+                for (long j = (long) i * i; j <= right; j += i) {
+                    isComposite[(int) j] = true;
+                }
+            }
+        }
+
+        int prevPrime = -1;
+        int minGap = Integer.MAX_VALUE;
+        int[] ans = new int[]{-1, -1};
+
+        int start = Math.max(2, left);
+        for (int x = start; x <= right; x++) {
+            if (!isComposite[x]) {
+                if (prevPrime != -1) {
+                    int gap = x - prevPrime;
+                    if (gap < minGap) {
+                        minGap = gap;
+                        ans[0] = prevPrime;
+                        ans[1] = x;
+                    }
+                }
+                prevPrime = x;
+            }
+        }
+
+        return ans;
+    }
+}
