@@ -1,0 +1,19 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public long countBadPairs(int[] nums) {
+        Map<Long, Long> freq = new HashMap<>();
+        long badPairs = 0;
+
+        for (int j = 0; j < nums.length; j++) {
+            long diff = (long) nums[j] - j;
+            long sameDiffCount = freq.getOrDefault(diff, 0L);
+
+            badPairs += j - sameDiffCount;
+            freq.put(diff, sameDiffCount + 1L);
+        }
+
+        return badPairs;
+    }
+}
