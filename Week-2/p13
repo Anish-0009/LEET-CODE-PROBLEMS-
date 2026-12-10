@@ -1,0 +1,29 @@
+class Solution {
+    private static final int MOD = 1337;
+
+    public int superPow(int a, int[] b) {
+        long base = a % MOD;
+        long ans = 1;
+
+        for (int digit : b) {
+            ans = (modPow(ans, 10) * modPow(base, digit)) % MOD;
+        }
+
+        return (int) ans;
+    }
+
+    private long modPow(long x, int exp) {
+        long res = 1;
+        x %= MOD;
+
+        while (exp > 0) {
+            if ((exp & 1) == 1) {
+                res = (res * x) % MOD;
+            }
+            x = (x * x) % MOD;
+            exp >>= 1;
+        }
+
+        return res;
+    }
+}
